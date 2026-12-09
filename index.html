@@ -440,3 +440,25 @@ function handleMediaUpload(e) {
 }
 function setRate(r) { selectedRate = r; document.querySelectorAll('#stars-pick .star').forEach((s, i) => s.className = i < r ? 'star on' : 'star'); }
 function renderReviews() {
+    document.getElementById('reviews-list').innerHTML = reviews.map((r, idx) => `<div class="rev-item"><div class="rev-head"><span>${r.name} <span class="rev-stars">${'★'.repeat(r.rate)}</span></span><button class="mini-btn btn-del admin-only" onclick="delReview(${idx})">🗑</button></div><div class="rev-body">${r.text}</div></div>`).join('');
+}
+function delReview(idx) { reviews.splice(idx, 1); localStorage.setItem('site_reviews', JSON.stringify(reviews)); renderReviews(); }
+function addReview() {
+    const name = document.getElementById('rev-author').value.trim(), text = document.getElementById('rev-text').value.trim();
+    if (!name || !text) return;
+    reviews.unshift({ name, rate: selectedRate, text }); localStorage.setItem('site_reviews', JSON.stringify(reviews));
+    document.getElementById('rev-text').value = ''; renderReviews();
+}
+function editPromo() { const p = prompt('Текст новой акции:', document.getElementById('promo-display').innerText); if (p) { document.getElementById('promo-display').innerText = p; localStorage.setItem('shifa_promo', p); } }
+function saveUser() {
+    const name = document.getElementById('u-name').value.trim(), phone = document.getElementById('u-phone').value.trim();
+    if (!name || !phone) return;
+    localStorage.setItem('shifa_user', JSON.stringify({ name, phone }));
+    leads.unshift({ name, phone, info: 'Регистрация на сайте' }); localStorage.setItem('shifa_leads', JSON.stringify(leads));
+    document.getElementById('auth-label').innerText = '👤 ' + name; document.getElementById('bk-name').value = name; document.getElementById('bk-phone').value = phone; document.getElementById('rev-author').value = name;
+    closeModal('user-modal');
+}
+setLang('ru'); initCalendar(); renderMedia(); renderReviews();
+</script>
+</body>
+</html>
