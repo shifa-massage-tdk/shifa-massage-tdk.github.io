@@ -219,6 +219,7 @@ footer{padding:16px;border-top:2px dashed rgba(244,143,177,.3);background:rgba(2
 <a href="#" id="link-ya" target="_blank" class="f-btn bg-ya">🗺 Яндекс</a>
 <a href="#" id="link-ig" target="_blank" class="f-btn bg-ig">Instagram</a>
 <a href="#" id="link-tt" target="_blank" class="f-btn bg-tt">TikTok</a>
+<a href="#" id="link-wa" target="_blank" class="f-btn" style="background:#25d366">💬 WhatsApp</a>
 </div>
 <strong id="footer-address">г. Талдыкорган, ул. Тауелсиздик 45</strong><br>
 <span id="footer-hours">Пн – Сб: 09:00 – 19:00 • По предварительной записи</span>
@@ -291,6 +292,8 @@ document.getElementById('link-2gis').href = CONFIG.twoGisUrl;
 document.getElementById('link-ya').href = CONFIG.yandexMapUrl;
 document.getElementById('link-ig').href = `https://instagram.com{CONFIG.instagramUser}`;
 document.getElementById('link-tt').href = `https://tiktok.com{CONFIG.tiktokUser}`;
+document.getElementById('link-wa').href = `https://wa.me{CONFIG.whatsappNumber}`;
+document.getElementById('link-wa-float').href = `https://wa.me{CONFIG.whatsappNumber}`;
 const savedPromo = localStorage.getItem('shifa_promo'); if (savedPromo) document.getElementById('promo-display').innerText = savedPromo;
 if (isAdmin) document.body.classList.add('is-admin');
 
@@ -409,9 +412,20 @@ function initCalendar() {
 function pickDay(i) { selDay = i; selTime = ''; initCalendar(); }
 function renderTimes() {
     const tg = document.getElementById('times-grid'); tg.innerHTML = '';
-    ['10:00','11:00','12:00','14:00','15:00','16:30','18:00'].forEach(tm => { const isBusy = busySlots.includes(`${selDay}_${tm}`); tg.innerHTML += `<button class="time-btn ${isBusy?'busy':''} ${selTime===tm?'active':''}" ${isBusy?'disabled':''} onclick="pickTime('${tm}')">${tm}</button>`; });
+    ['09:30','10:00','10:30','11:30','12:30','14:00','15:30','17:00','18:30'].forEach(tm => {
+        const isBusy = busySlots.includes(`${selDay}_${tm}`);
+        tg.innerHTML += `<button type="button" class="time-btn ${isBusy?'busy':''} ${selTime===tm?'active':''}" ${isBusy?'disabled':''} onclick="pickTime('${tm}')">${tm}</button>`;
+    });
+    tg.innerHTML += `<div style="grid-column:1/-1;margin-top:6px;display:flex;align-items:center;gap:8px;background:#fff0f3;padding:8px 12px;border-radius:12px;border:1px solid #ffc2d1"><span style="font-size:11.5px;font-weight:700;color:#80354c;white-space:nowrap">🕒 Или точное время:</span><input type="time" value="${selTime}" onchange="setExactTime(this.value)" style="border:1.5px solid #fb6f92;border-radius:8px;padding:5px 8px;font-size:13px;font-weight:800;color:#80354c;background:#fff;width:100%"></div>`;
 }
 function pickTime(tm) { selTime = tm; renderTimes(); }
+function setExactTime(val) {
+    if (!val) return;
+    if (busySlots.includes(`${selDay}_${val}`)) { alert('Это время уже занято! Выберите другое.'); return; }
+    selTime = val;
+    renderTimes();
+}
+
 function resetBusySlots() { busySlots = []; localStorage.setItem('busy_slots', '[]'); renderTimes(); alert('Все часы снова открыты для записи!'); }
 function submitBooking() {
     if (!selTime) { alert('Выберите свободное время!'); return; }
