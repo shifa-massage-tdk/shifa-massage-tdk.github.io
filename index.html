@@ -290,10 +290,13 @@ stats.visits++; localStorage.setItem('shifa_stats', JSON.stringify(stats));
 document.getElementById('brand-name').innerText = CONFIG.brandName;
 document.getElementById('link-2gis').href = CONFIG.twoGisUrl;
 document.getElementById('link-ya').href = CONFIG.yandexMapUrl;
-document.getElementById('link-ig').href = `https://instagram.com{CONFIG.instagramUser}/`;
-document.getElementById('link-tt').href = `https://tiktok.com{CONFIG.tiktokUser}`;
-document.getElementById('link-wa').href = `https://whatsapp.com{CONFIG.whatsappNumber}`;
-document.getElementById('link-wa-float').href = `https://whatsapp.com{CONFIG.whatsappNumber}`;
+document.getElementById('link-ig').href = new URL(CONFIG.instagramUser, 'https://instagram.com').href;
+document.getElementById('link-tt').href = new URL('@' + CONFIG.tiktokUser, 'https://tiktok.com').href;
+const waBase = new URL('https://whatsapp.com');
+waBase.pathname = 'send';
+waBase.searchParams.set('phone', CONFIG.whatsappNumber);
+document.getElementById('link-wa').href = waBase.href;
+document.getElementById('link-wa-float').href = waBase.href;
 const savedPromo = localStorage.getItem('shifa_promo'); if (savedPromo) document.getElementById('promo-display').innerText = savedPromo;
 if (isAdmin) document.body.classList.add('is-admin');
 
@@ -434,7 +437,11 @@ function submitBooking() {
     busySlots.push(`${selDay}_${selTime}`); localStorage.setItem('busy_slots', JSON.stringify(busySlots)); renderTimes();
     leads.unshift({ name, phone, info: `Бронь: ${srv} (${dt})` }); localStorage.setItem('shifa_leads', JSON.stringify(leads));
     const msg = `Здравствуйте! Предварительная бронь:\nИмя: ${name}\nТелефон: ${phone}\nУслуга: ${srv}\nДата и время: ${dt}`;
-      window.open(`https://whatsapp.com{CONFIG.whatsappNumber}&text=${encodeURIComponent(msg)}`, '_blank');
+        const waBook = new URL('https://whatsapp.com');
+    waBook.pathname = 'send';
+    waBook.searchParams.set('phone', CONFIG.whatsappNumber);
+    waBook.searchParams.set('text', msg);
+    window.open(waBook.href, '_blank');
 }
 function renderMedia() {
     const mg = document.getElementById('media-grid'); mg.innerHTML = '';
