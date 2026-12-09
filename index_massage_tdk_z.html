@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHIFA MASSAGE | Женский и детский кабинет</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background-color:#fdf0f5;background-image:radial-gradient(#f7cad0 2px,transparent 2px),radial-gradient(#bde0fe 2px,#fdf0f5 2px);background-size:36px 36px;background-position:0 0,18px 18px;color:#4a353b;display:flex;justify-content:center;min-height:100vh}
+.app{width:100%;max-width:480px;background-color:#fffbfc;background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://w3.org fill='none' fill-rule='evenodd'%3E%3Ccircle cx='18' cy='18' r='4' fill='%23ffc8dd' fill-opacity='0.35'/%3E%3Ccircle cx='62' cy='22' r='3' fill='%23a2d2ff' fill-opacity='0.4'/%3E%3Cpath d='M40 52c2-3 6-3 8 0 2 3-4 8-4 8s-6-5-4-8z' fill='%23ffafcc' fill-opacity='0.35'/%3E%3Ccircle cx='20' cy='62' r='3.5' fill='%23fde4cf' fill-opacity='0.6'/%3E%3C/g%3E%3C/svg%3E");min-height:100vh;box-shadow:0 20px 50px rgba(181,93,121,.16);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow-x:hidden}
+header{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed rgba(244,143,177,.3);position:sticky;top:0;background:rgba(255,251,252,.95);backdrop-filter:blur(10px);z-index:30}
+.brand-wrap{display:flex;align-items:center;gap:8px}
+.logo-circle{width:36px;height:36px;border-radius:13px;background:linear-gradient(135deg,#ff8fab,#ffb3c6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;box-shadow:0 4px 12px rgba(255,143,171,.35);animation:bounceToy 3s ease-in-out infinite}
+@keyframes bounceToy{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.brand{font-weight:800;font-size:15px;color:#80354c}
+.sub{font-size:10px;color:#9e6677;font-weight:600}
+.head-actions{display:flex;align-items:center;gap:5px}
+.auth-btn{border:1px solid #ffb3c6;background:#fff0f3;color:#b83358;font-size:10.5px;font-weight:700;padding:5px 8px;border-radius:10px;cursor:pointer}
+.adm-btn{border:1px solid #80354c;background:#80354c;color:#fff;font-size:10.5px;font-weight:700;padding:5px 8px;border-radius:10px;cursor:pointer}
+.lang-box{display:flex;background:#ffe5ec;border-radius:10px;padding:2px}
+.lang-btn{border:none;padding:4px 7px;border-radius:8px;font-size:10.5px;font-weight:700;cursor:pointer;background:transparent;color:#9e6677}
+.lang-btn.active{background:#fb6f92;color:#fff}
+.promo-strip{margin:12px 16px 0;padding:10px 14px;border-radius:16px;background:linear-gradient(90deg,#fff3cd,#ffe5ec);border:1.5px solid #ffd166;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.promo-text{font-size:11.5px;font-weight:700;color:#7f4f24;line-height:1.35}
+.admin-only{display:none!important}
+body.is-admin .admin-only{display:inline-flex!important}
+body.is-admin .admin-block{display:block!important}
+.admin-block{display:none}
+.hero{margin:12px 16px;padding:20px 18px;border-radius:24px;background:linear-gradient(135deg,#fb6f92 0%,#ff8fab 55%,#ffc2d1 100%);color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(251,111,146,.25)}
+.hero::before{content:"🌸";position:absolute;top:8px;right:12px;font-size:44px;opacity:.25;animation:spinSlow 16s linear infinite}
+.hero::after{content:"🌈";position:absolute;bottom:-4px;right:60px;font-size:36px;opacity:.25}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.badge{display:inline-block;font-size:10.5px;background:rgba(255,255,255,.26);padding:4px 10px;border-radius:20px;font-weight:700}
+.hero h1{font-size:19px;font-weight:800;margin-top:8px;line-height:1.25;position:relative;z-index:2}
+.hero p{font-size:12px;color:#fff8fa;margin-top:6px;line-height:1.45;position:relative;z-index:2}
+.main-tabs{display:flex;gap:5px;padding:0 16px 12px;overflow-x:auto}
+.m-tab{flex:1;border:1.5px solid #ffc2d1;background:#fff;color:#80354c;font-size:11px;font-weight:800;padding:9px 6px;border-radius:14px;cursor:pointer;text-align:center;white-space:nowrap;transition:.2s}
+.m-tab.active{background:#fb6f92;color:#fff;border-color:#fb6f92;box-shadow:0 4px 10px rgba(251,111,146,.3)}
+.m-tab.dash-tab{border-color:#80354c;color:#80354c}
+.m-tab.dash-tab.active{background:#80354c;color:#fff}
+.section{display:none;padding:0 16px 24px;animation:fadeIn .3s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.cats{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.cat-btn{border:1.5px solid #ffc2d1;padding:7px 12px;border-radius:18px;font-size:11.5px;font-weight:700;cursor:pointer;background:#fff;color:#9e6677;white-space:nowrap}
+.cat-btn.active{background:#c96b88;color:#fff;border-color:#c96b88}
+.card{border:1.5px solid #ffe5ec;border-radius:20px;padding:15px;background:rgba(255,255,255,.96);box-shadow:0 5px 15px rgba(251,111,146,.06);margin-bottom:11px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card-tag{font-size:9.5px;font-weight:800;text-transform:uppercase;padding:3px 8px;border-radius:8px;display:inline-block;margin-bottom:5px}
+.tag-kids{background:#e0f4ff;color:#1d6fa5}
+.tag-women{background:#ffe5ec;color:#c93b63}
+.card-title{font-weight:800;font-size:14.5px;color:#5e2b3a;line-height:1.3}
+.price{font-weight:800;font-size:13.5px;color:#b83358;background:#fff0f3;border:1px solid #ffccd5;padding:4px 10px;border-radius:10px;white-space:nowrap}
+.card-desc{font-size:12px;color:#7d5a65;margin-top:6px;line-height:1.45}
+.card-foot{margin-top:11px;padding-top:9px;border-top:1px dashed #ffd6e0;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.dur{font-size:11px;color:#9e7682;font-weight:700}
+.book-btn{border:none;background:linear-gradient(135deg,#25b879,#1b9460);color:#fff;font-size:11.5px;font-weight:700;padding:8px 13px;border-radius:11px;cursor:pointer}
+.mini-btn{border:none;padding:5px 8px;border-radius:8px;font-size:10.5px;font-weight:700;cursor:pointer;color:#fff}
+.btn-edit{background:#f59e0b}.btn-del{background:#ef4444}
+.box{background:#fff;border:1.5px solid #ffd6e0;border-radius:20px;padding:16px;margin-bottom:14px}
+.box h3{font-size:15px;font-weight:800;color:#80354c;margin-bottom:10px}
+.days-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.day-btn{border:1.5px solid #ffc2d1;background:#fff;border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;font-size:11px;font-weight:700;color:#5e2b3a}
+.day-btn.active{background:#fb6f92;color:#fff;border-color:#fb6f92}
+.day-btn small{display:block;font-size:9.5px;opacity:.85;margin-top:2px}
+.times-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+.time-btn{border:1.5px solid #bde0fe;background:#f0f8ff;color:#1d6fa5;border-radius:10px;padding:8px;font-size:12px;font-weight:800;cursor:pointer}
+.time-btn.active{background:#1d6fa5;color:#fff;border-color:#1d6fa5}
+.time-btn.busy{background:#f1f5f9;border-color:#e2e8f0;color:#94a3b8;text-decoration:line-through;cursor:not-allowed}
+.inp{width:100%;border:1.5px solid #ffd6e0;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:9px;outline:none;font-family:inherit}
+.inp:focus{border-color:#fb6f92}
+.primary-btn{width:100%;border:none;background:linear-gradient(135deg,#fb6f92,#ff758f);color:#fff;font-size:13px;font-weight:800;padding:12px;border-radius:14px;cursor:pointer;box-shadow:0 4px 12px rgba(251,111,146,.3)}
+.media-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.upload-label{background:#80354c;color:#fff;font-size:11px;font-weight:700;padding:7px 11px;border-radius:11px;cursor:pointer}
+.media-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.media-card{border:1.5px solid #ffe5ec;border-radius:16px;overflow:hidden;background:#fff;position:relative}
+.media-card img,.media-card video{width:100%;height:125px;object-fit:cover;display:block;background:#fdf0f5}
+.media-cap{padding:8px;font-size:11px;font-weight:700;color:#5e2b3a;display:flex;justify-content:space-between;align-items:center}
+.stars-pick{display:flex;gap:6px;font-size:24px;margin-bottom:10px;cursor:pointer}
+.star{color:#e2e8f0}.star.on{color:#ffb703}
+.rev-item{border-bottom:1px dashed #ffd6e0;padding:10px 0}
+.rev-item:last-child{border-bottom:none}
+.rev-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:#5e2b3a}
+.rev-stars{color:#ffb703;font-size:12px}
+.rev-body{font-size:12px;color:#7d5a65;margin-top:4px;line-height:1.4}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.kpi-card{background:#fff0f3;border:1.5px solid #ffc2d1;border-radius:14px;padding:10px 6px;text-align:center}
+.kpi-num{font-size:18px;font-weight:900;color:#80354c}
+.kpi-lbl{font-size:10px;font-weight:700;color:#9e6677;margin-top:2px}
+.chart-wrap{display:flex;align-items:flex-end;justify-content:space-around;height:130px;padding:14px 8px 6px;background:#fdf8fa;border-radius:14px;border:1px solid #ffe5ec;margin-bottom:12px}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;width:22%}
+.bar{width:100%;max-width:34px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#fb6f92,#ff8fab);transition:height .5s ease;min-height:8px}
+.bar-val{font-size:10.5px;font-weight:800;color:#80354c}
+.bar-lbl{font-size:10px;font-weight:700;color:#7d5a65;text-align:center}
+.log-table{width:100%;border-collapse:collapse;font-size:11px}
+.log-table th{text-align:left;padding:6px;background:#ffe5ec;color:#80354c}
+.log-table td{padding:6px;border-bottom:1px solid #ffe5ec;color:#4a353b}
+footer{padding:16px;border-top:2px dashed rgba(244,143,177,.3);background:rgba(255,245,248,.95);text-align:center;font-size:11.5px;color:#85616c;line-height:1.6}
+.links-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:10px}
+.f-btn{text-decoration:none;color:#fff;font-size:11px;font-weight:700;padding:7px 12px;border-radius:11px}
+.bg-2gis{background:#29b449}.bg-ya{background:#fc3f1d}.bg-ig{background:#d62976}.bg-tt{background:#18181b}
+.modal{display:none;position:fixed;inset:0;background:rgba(74,53,59,.55);backdrop-filter:blur(4px);z-index:50;justify-content:center;align-items:center;padding:16px}
+.modal.open{display:flex}
+.modal-card{background:#fff;border-radius:24px;padding:20px;width:100%;max-width:380px;border:2px solid #ffc2d1}
+</style>
+</head>
+<body>
+<div class="app">
+<div>
+<header>
+<div class="brand-wrap">
+<div class="logo-circle">🌸</div>
+<div>
+<div class="brand" id="brand-name">SHIFA MASSAGE</div>
+<div class="sub" id="brand-sub">Женский и детский кабинет</div>
+</div>
+</div>
+<div class="head-actions">
+<button class="auth-btn" onclick="openModal('user-modal')" id="auth-label">👤 Вход</button>
+<button class="adm-btn" onclick="openAdminGate()" id="admin-btn-top">🔐 Админ</button>
+<div class="lang-box">
+<button onclick="setLang('kz')" id="btn-kz" class="lang-btn">ҚАЗ</button>
+<button onclick="setLang('ru')" id="btn-ru" class="lang-btn active">РУС</button>
+</div>
+</div>
+</header>
+
+<div class="promo-strip">
+<div class="promo-text" id="promo-display">🎁 Акция: -15% на первый курс детского массажа (10 сеансов)!</div>
+<button class="mini-btn btn-edit admin-only" onclick="editPromo()">✏️ Изм.</button>
+</div>
+
+<div class="hero">
+<span class="badge" id="badge">🌷 Здоровье, красота и забота</span>
+<h1 id="hero-title">Профессиональный женский и детский массаж</h1>
+<p id="hero-subtitle">Оздоровительные и расслабляющие программы для мам, а также бережный коррекционный массаж для детей с 1-го месяца.</p>
+</div>
+
+<div class="main-tabs">
+<button class="m-tab active" onclick="switchTab('services')" id="tab-services">💆 Услуги</button>
+<button class="m-tab" onclick="switchTab('booking')" id="tab-booking">📅 Запись</button>
+<button class="m-tab" onclick="switchTab('gallery')" id="tab-gallery">📸 Фото</button>
+<button class="m-tab" onclick="switchTab('reviews')" id="tab-reviews">⭐ Отзывы</button>
+<button class="m-tab dash-tab admin-only" onclick="switchTab('dashboard')" id="tab-dashboard">📊 Дашборд</button>
+</div>
+<div class="section active" id="sec-services">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px">
+<div class="cats" style="margin:0">
+<button onclick="setCategory('all')" id="cat-all" class="cat-btn active">Все (10)</button>
+<button onclick="setCategory('kids')" id="cat-kids" class="cat-btn">🧸 Детские</button>
+<button onclick="setCategory('women')" id="cat-women" class="cat-btn">🌸 Женские</button>
+</div>
+<button class="mini-btn btn-edit admin-only" onclick="openServiceModal(-1)">+ Услуга</button>
+</div>
+<div id="services-list"></div>
+</div>
+<div class="section" id="sec-booking">
+<div class="box">
+<h3 id="bk-title">📅 Выберите свободный день и время</h3>
+<div class="days-grid" id="days-grid"></div>
+<div class="times-grid" id="times-grid"></div>
+<select class="inp" id="bk-service"></select>
+<input type="text" class="inp" id="bk-name" placeholder="Ваше имя">
+<input type="tel" class="inp" id="bk-phone" placeholder="Ваш номер WhatsApp (+7 707 ...)">
+<button class="primary-btn" onclick="submitBooking()" id="bk-submit">Забронировать в WhatsApp →</button>
+</div>
+</div>
+<div class="section" id="sec-gallery">
+<div class="media-top">
+<div class="cats" style="margin:0">
+<button onclick="filterMedia('all')" id="m-all" class="cat-btn active">Все</button>
+<button onclick="filterMedia('kids')" id="m-kids" class="cat-btn">Детский</button>
+<button onclick="filterMedia('women')" id="m-women" class="cat-btn">Женский</button>
+</div>
+<label class="upload-label admin-only">+ Фото/Видео<input type="file" accept="image/*,video/*" style="display:none" onchange="handleMediaUpload(event)"></label>
+</div>
+<div class="media-grid" id="media-grid"></div>
+</div>
+<div class="section" id="sec-reviews">
+<div class="box">
+<h3 id="rev-form-title">⭐ Оставьте свой отзыв</h3>
+<div class="stars-pick" id="stars-pick">
+<span class="star on" onclick="setRate(1)">★</span><span class="star on" onclick="setRate(2)">★</span><span class="star on" onclick="setRate(3)">★</span><span class="star on" onclick="setRate(4)">★</span><span class="star on" onclick="setRate(5)">★</span>
+</div>
+<input type="text" class="inp" id="rev-author" placeholder="Ваше имя">
+<textarea class="inp" id="rev-text" rows="2" placeholder="Напишите ваши впечатления о массаже..."></textarea>
+<button class="primary-btn" onclick="addReview()" id="rev-send">Опубликовать отзыв</button>
+</div>
+<div class="box" id="reviews-list"></div>
+</div>
+<div class="section" id="sec-dashboard">
+<div class="box">
+<h3>📊 Аналитика посещений и вкладок</h3>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-num" id="kpi-visits">0</div><div class="kpi-lbl">Визитов сайта</div></div>
+<div class="kpi-card"><div class="kpi-num" id="kpi-leads">0</div><div class="kpi-lbl">Номеров в базе</div></div>
+<div class="kpi-card"><div class="kpi-num" id="kpi-clicks">0</div><div class="kpi-lbl">Кликов по вкладкам</div></div>
+</div>
+<div style="font-size:12px;font-weight:800;color:#80354c;margin-bottom:6px">Сравнительный график открытий вкладок:</div>
+<div class="chart-wrap" id="tabs-chart"></div>
+<button class="cat-btn" onclick="resetBusySlots()" style="width:100%;margin-bottom:8px">🔄 Освободить все слоты календаря</button>
+</div>
+<div class="box">
+<h3>📱 Фиксация номеров клиентов и броней</h3>
+<div style="overflow-x:auto"><table class="log-table"><thead><tr><th>Имя</th><th>Телефон</th><th>Действие / Услуга</th></tr></thead><tbody id="leads-body"></tbody></table></div>
+</div>
+<div class="box">
+<h3>🔐 Безопасность администратора</h3>
+<input type="password" class="inp" id="new-adm-pass" placeholder="Новый пароль администратора">
+<button class="primary-btn" onclick="changeAdminPass()" style="margin-bottom:8px">Обновить пароль</button>
+<button class="cat-btn" onclick="logoutAdmin()" style="width:100%">Выйти из режима Админа</button>
+</div>
+</div>
+</div>
+<footer>
+<div class="links-row">
+<a href="#" id="link-2gis" target="_blank" class="f-btn bg-2gis">📍 2ГИС</a>
+<a href="#" id="link-ya" target="_blank" class="f-btn bg-ya">🗺 Яндекс</a>
+<a href="#" id="link-ig" target="_blank" class="f-btn bg-ig">Instagram</a>
+<a href="#" id="link-tt" target="_blank" class="f-btn bg-tt">TikTok</a>
+</div>
+<strong id="footer-address">г. Талдыкорган, ул. Тауелсиздик 45</strong><br>
+<span id="footer-hours">Пн – Сб: 09:00 – 19:00 • По предварительной записи</span>
+</footer>
+</div>
+<div class="modal" id="user-modal"><div class="modal-card"><h3 style="color:#80354c;margin-bottom:10px">👤 Вход клиента</h3><input type="text" class="inp" id="u-name" placeholder="Ваше имя"><input type="tel" class="inp" id="u-phone" placeholder="Номер WhatsApp (+7 707 ...)"><button class="primary-btn" onclick="saveUser()" style="margin-bottom:8px">Сохранить и войти</button><button class="cat-btn" onclick="closeModal('user-modal')" style="width:100%">Закрыть</button></div></div>
+<div class="modal" id="admin-modal"><div class="modal-card"><h3 style="color:#80354c;margin-bottom:8px">🔐 Вход администратора</h3><p id="lock-msg" style="font-size:11px;color:#ef4444;margin-bottom:8px"></p><input type="text" class="inp" id="adm-login" placeholder="Логин (admin)"><input type="password" class="inp" id="adm-pass" placeholder="Пароль"><button class="primary-btn" onclick="loginAdmin()" style="margin-bottom:8px">Войти в панель</button><button class="cat-btn" onclick="sendResetCode()" style="width:100%;margin-bottom:8px;color:#b83358">📲 Забыли пароль? Сброс на WhatsApp</button><div id="otp-box" style="display:none;margin-top:8px"><input type="text" class="inp" id="otp-inp" placeholder="6-значный код сброса"><input type="password" class="inp" id="otp-newpass" placeholder="Придумайте новый пароль"><button class="primary-btn" onclick="confirmReset()">Подтвердить новый пароль</button></div><button class="cat-btn" onclick="closeModal('admin-modal')" style="width:100%;margin-top:6px">Закрыть</button></div></div>
+<div class="modal" id="srv-modal"><div class="modal-card"><h3 style="color:#80354c;margin-bottom:10px">Редактирование услуги</h3><input type="hidden" id="srv-idx"><select class="inp" id="srv-cat"><option value="kids">Детский массаж</option><option value="women">Женский массаж</option></select><input type="text" class="inp" id="srv-ru" placeholder="Название (РУС)"><input type="text" class="inp" id="srv-kz" placeholder="Атауы (ҚАЗ)"><input type="text" class="inp" id="srv-desc-ru" placeholder="Описание (РУС)"><input type="text" class="inp" id="srv-desc-kz" placeholder="Сипаттамасы (ҚАЗ)"><input type="text" class="inp" id="srv-dur" placeholder="Длительность (40 мин)"><input type="text" class="inp" id="srv-price" placeholder="Цена (6 000 ₸)"><button class="primary-btn" onclick="saveService()" style="margin-bottom:8px">Сохранить услугу</button><button class="cat-btn" onclick="closeModal('srv-modal')" style="width:100%">Отмена</button></div></div>
+<script>
+const CONFIG = {
+    whatsappNumber: "77075063246",
+    instagramUser: "zhuldyz_massage_tdk",
+    tiktokUser: "zhuldyz_massage_tdk",
+    twoGisUrl: "https://2gis.kz",
+    yandexMapUrl: "https://yandex.kz",
+    brandName: "SHIFA MASSAGE",
+    adminLogin: "admin",
+    defaultPassHash: "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+    texts: {
+        ru: {
+            sub: "Женский и детский кабинет", badge: "🌷 Здоровье, красота и забота",
+            title: "Профессиональный женский и детский массаж",
+            subtitle: "Оздоровительные и расслабляющие программы для мам, а также бережный коррекционный массаж для детей с 1-го месяца.",
+            tabServices: "💆 Услуги", tabBooking: "📅 Запись", tabGallery: "📸 Фото", tabReviews: "⭐ Отзывы",
+            catAll: "Все", catKids: "🧸 Детские", catWomen: "🌸 Женские",
+            tagKids: "🧸 Детский", tagWomen: "🌸 Женский", btnSelect: "Записаться →",
+            bkTitle: "📅 Выберите свободный день и время", bkSubmit: "Забронировать в WhatsApp →",
+            revForm: "⭐ Оставьте свой отзыв", revSend: "Опубликовать отзыв",
+            address: "г. Талдыкорган, ул. Тауелсиздик 45", hours: "Пн – Сб: 09:00 – 19:00 • Предварительная запись"
+        },
+        kz: {
+            sub: "Әйелдер мен балалар кабинеті", badge: "🌷 Денсаулық, сұлулық және қамқорлық",
+            title: "Кәсіби әйелдер және балалар массажы",
+            subtitle: "Аналарға арналған сауықтыру және релакс бағдарламалары, сондай-ақ 1 айдан бастап балаларға арналған ұқыпты массаж.",
+            tabServices: "💆 Қызметтер", tabBooking: "📅 Жазылу", tabGallery: "📸 Фото", tabReviews: "⭐ Пікірлер",
+            catAll: "Барлығы", catKids: "🧸 Балаларға", catWomen: "🌸 Әйелдерге",
+            tagKids: "🧸 Балаларға", tagWomen: "🌸 Әйелдерге", btnSelect: "Жазылу →",
+            bkTitle: "📅 Бос күн мен уақытты таңдаңыз", bkSubmit: "WhatsApp арқылы брондау →",
+            revForm: "⭐ Пікір қалдырыңыз", revSend: "Пікірді жариялау",
+            address: "Талдықорған қ., Тәуелсіздік көш. 45", hours: "Дс – Сб: 09:00 – 19:00 • Алдын ала жазылу"
+        }
+    }
+};
+const DEFAULT_SERVICES = [
+    { category: "kids", title: { ru: "1. Массаж при дисплазии ТБС", kz: "1. Ұршық буынының дисплазиясына массаж" }, desc: { ru: "Ортопедический комплекс, мягкая разработка суставов и ЛФК.", kz: "Ортопедиялық кешен, буындарды жұмсақ дамыту және ЕДШ." }, duration: "40 мин", price: "6 000 ₸" },
+    { category: "kids", title: { ru: "2. Коррекция стоп и ножек (вальгус / варус)", kz: "2. Табан мен аяқты түзету (вальгус / варус)" }, desc: { ru: "Укрепление связок и мышц голени при косолапости и плоскостопии.", kz: "Маймақтық пен жалпақ табандылық кезінде балтырды нығайту." }, duration: "30 мин", price: "5 500 ₸" },
+    { category: "kids", title: { ru: "3. Грудничковый общеукрепляющий (0–12 мес.)", kz: "3. Нәрестелерге жалпы нығайтушы (0–12 ай)" }, desc: { ru: "Снятие гипертонуса, гимнастика на фитболе и освоение навыков.", kz: "Гипертонусты басу, фитбол гимнастикасы және қимыл дамуы." }, duration: "35 мин", price: "5 500 ₸" },
+    { category: "kids", title: { ru: "4. Детский массаж спины и осанки", kz: "4. Балалар арқасы мен мүсінін қалыптастыру" }, desc: { ru: "Профилактика сутулости и сколиоза у дошкольников и школьников.", kz: "Мектеп жасына дейінгі және мектеп оқушыларында сколиоздың алдын алу." }, duration: "30 мин", price: "5 000 ₸" },
+    { category: "kids", title: { ru: "5. Перкуссионный дренажный при кашле", kz: "5. Жөтел кезіндегі дренажды массаж" }, desc: { ru: "Улучшение дыхания и лёгкое отхождение мокроты при бронхитах.", kz: "Бронхит кезінде тыныс алуды жақсарту және қақырықты шығару." }, duration: "25 мин", price: "4 500 ₸" },
+    { category: "women", title: { ru: "1. Профессиональный лечебный массаж спины", kz: "1. Арқаға кәсіби емдік массаж" }, desc: { ru: "Глубокая проработка шейно-воротниковой зоны, груди и поясницы.", kz: "Мойын-жаға, кеуде және бел аймағындағы түйіндерді терең өңдеу." }, duration: "45 мин", price: "8 000 ₸" },
+    { category: "women", title: { ru: "2. Расслабляющий антистресс SPA-массаж", kz: "2. Босаңсытатын антистресс SPA-массаж" }, desc: { ru: "Мягкая релакс-программа с тёплым маслом для снятия усталости.", kz: "Шаршау мен күйзелісті басуға арналған жылы маймен релакс." }, duration: "60 мин", price: "12 000 ₸" },
+    { category: "women", title: { ru: "3. Программа «Здоровье и лёгкость»", kz: "3. «Денсаулық пен жеңілдік» бағдарламасы" }, desc: { ru: "Лимфодренаж, устранение отёчности и восстановление тонуса.", kz: "Лимфодренаж, ісінуді кетіру және сергектікті қалпына келтіру." }, duration: "60 мин", price: "13 000 ₸" },
+    { category: "women", title: { ru: "4. Программа «Красота и силуэт»", kz: "4. «Сұлулық пен мүсін» бағдарламасы" }, desc: { ru: "Моделирующий массаж для упругости кожи и контуров тела.", kz: "Терінің серпімділігін арттыру және дене пішінін түзету." }, duration: "50 мин", price: "11 000 ₸" },
+    { category: "women", title: { ru: "5. Скульптурно-лифтинговый массаж лица", kz: "5. Бетке скульптуралық лифтинг-массаж" }, desc: { ru: "Подтяжка овала лица, снятие отёков и сияние кожи.", kz: "Бет сопақшасын тарту, ісінуді басу және терінің табиғи жарқырауы." }, duration: "45 мин", price: "9 000 ₸" }
+];
+let lang = 'ru', cat = 'all', mediaCat = 'all', selectedRate = 5, selDay = 0, selTime = '', failCount = 0, lockUntil = 0, genOtp = '';
+let isAdmin = sessionStorage.getItem('shifa_admin') === '1';
+let services = JSON.parse(localStorage.getItem('shifa_services')) || DEFAULT_SERVICES;
+let busySlots = JSON.parse(localStorage.getItem('busy_slots') || '["0_11:00","1_14:00"]');
+let leads = JSON.parse(localStorage.getItem('shifa_leads') || '[]');
+let stats = JSON.parse(localStorage.getItem('shifa_stats') || '{"visits":1,"services":1,"booking":0,"gallery":0,"reviews":0}');
+let reviews = JSON.parse(localStorage.getItem('site_reviews') || '[{"name":"Айнур К.","rate":5,"text":"Прошли курс при дисплазии у малыша, очень бережный и грамотный специалист!"},{"name":"Мадина С.","rate":5,"text":"После лечебного массажа спины ушла боль в пояснице, атмосфера очень уютная."}]');
+let galleryItems = JSON.parse(localStorage.getItem('shifa_gallery')) || [
+    { type: 'img', cat: 'kids', title: 'Детский оздоровительный массаж', src: 'https://unsplash.com' },
+    { type: 'img', cat: 'women', title: 'Релакс-зона и аромамасла', src: 'https://unsplash.com' }
+];
+stats.visits++; localStorage.setItem('shifa_stats', JSON.stringify(stats));
+document.getElementById('brand-name').innerText = CONFIG.brandName;
+document.getElementById('link-2gis').href = CONFIG.twoGisUrl;
+document.getElementById('link-ya').href = CONFIG.yandexMapUrl;
+document.getElementById('link-ig').href = `https://instagram.com{CONFIG.instagramUser}`;
+document.getElementById('link-tt').href = `https://tiktok.com{CONFIG.tiktokUser}`;
+const savedPromo = localStorage.getItem('shifa_promo'); if (savedPromo) document.getElementById('promo-display').innerText = savedPromo;
+if (isAdmin) document.body.classList.add('is-admin');
+
+async function sha256(str) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function openModal(id) { document.getElementById(id).className = 'modal open'; }
+function closeModal(id) { document.getElementById(id).className = 'modal'; }
+function openAdminGate() { if (isAdmin) { switchTab('dashboard'); } else { openModal('admin-modal'); } }
+
+async function loginAdmin() {
+    if (Date.now() < lockUntil) { document.getElementById('lock-msg').innerText = `Блокировка! Подождите ${Math.ceil((lockUntil-Date.now())/1000)} сек.`; return; }
+    const l = document.getElementById('adm-login').value.trim();
+    const p = document.getElementById('adm-pass').value;
+    const h = await sha256(p);
+    const activeHash = localStorage.getItem('shifa_adm_hash') || CONFIG.defaultPassHash;
+    const fallbackMatch = (!localStorage.getItem('shifa_adm_hash') && p === 'Shifa2026');
+    if (l === CONFIG.adminLogin && (h === activeHash || fallbackMatch)) {
+        isAdmin = true; failCount = 0; sessionStorage.setItem('shifa_admin', '1');
+        document.body.classList.add('is-admin'); closeModal('admin-modal'); switchTab('dashboard');
+    } else {
+        failCount++;
+        if (failCount >= 3) { lockUntil = Date.now() + 60000; document.getElementById('lock-msg').innerText = '3 неверные попытки! Вход заблокирован на 60 сек.'; }
+        else { document.getElementById('lock-msg').innerText = `Неверный логин или пароль (попытка ${failCount}/3)`; }
+    }
+}
+function sendResetCode() {
+    genOtp = String(Math.floor(100000 + Math.random() * 900000));
+    document.getElementById('otp-box').style.display = 'block';
+    const msg = `Код сброса пароля администратора SHIFA MASSAGE: ${genOtp}`;
+    window.open(`https://wa.me{CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+async function confirmReset() {
+    if (document.getElementById('otp-inp').value.trim() !== genOtp) { alert('Неверный код сброса!'); return; }
+    const np = document.getElementById('otp-newpass').value.trim();
+    if (np.length < 5) { alert('Пароль должен быть не короче 5 символов'); return; }
+    localStorage.setItem('shifa_adm_hash', await sha256(np));
+    alert('Пароль успешно изменён! Войдите с новым паролем.');
+    document.getElementById('otp-box').style.display = 'none';
+}
+async function changeAdminPass() {
+    const np = document.getElementById('new-adm-pass').value.trim();
+    if (np.length < 5) { alert('Минимум 5 символов'); return; }
+    localStorage.setItem('shifa_adm_hash', await sha256(np));
+    document.getElementById('new-adm-pass').value = ''; alert('Пароль администратора обновлён!');
+}
+function logoutAdmin() { isAdmin = false; sessionStorage.removeItem('shifa_admin'); document.body.classList.remove('is-admin'); switchTab('services'); }
+function switchTab(t) {
+    if (stats[t] !== undefined) { stats[t]++; localStorage.setItem('shifa_stats', JSON.stringify(stats)); }
+    ['services','booking','gallery','reviews','dashboard'].forEach(id => {
+        const tb = document.getElementById('tab-' + id), sc = document.getElementById('sec-' + id);
+        if (tb) tb.className = id === t ? (id === 'dashboard' ? 'm-tab dash-tab active' : 'm-tab active') : (id === 'dashboard' ? 'm-tab dash-tab' : 'm-tab');
+        if (sc) sc.className = id === t ? 'section active' : 'section';
+    });
+    if (t === 'dashboard') renderDashboard();
+}
+function renderDashboard() {
+    document.getElementById('kpi-visits').innerText = stats.visits;
+    document.getElementById('kpi-leads').innerText = leads.length;
+    document.getElementById('kpi-clicks').innerText = stats.services + stats.booking + stats.gallery + stats.reviews;
+    const maxV = Math.max(stats.services, stats.booking, stats.gallery, stats.reviews, 1);
+    const bars = [{l:'Услуги',v:stats.services},{l:'Запись',v:stats.booking},{l:'Фото',v:stats.gallery},{l:'Отзывы',v:stats.reviews}];
+    document.getElementById('tabs-chart').innerHTML = bars.map(b => `<div class="bar-col"><span class="bar-val">${b.v}</span><div class="bar" style="height:${Math.round((b.v/maxV)*85)+10}px"></div><span class="bar-lbl">${b.l}</span></div>`).join('');
+    document.getElementById('leads-body').innerHTML = leads.length ? leads.map(x => `<tr><td>${x.name}</td><td>${x.phone}</td><td>${x.info}</td></tr>`).join('') : '<tr><td colspan="3">Пока нет записей</td></tr>';
+}
+function setLang(l) {
+    lang = l;
+    document.getElementById('btn-ru').className = l === 'ru' ? 'lang-btn active' : 'lang-btn';
+    document.getElementById('btn-kz').className = l === 'kz' ? 'lang-btn active' : 'lang-btn';
+    const t = CONFIG.texts[l];
+    document.getElementById('brand-sub').innerText = t.sub; document.getElementById('badge').innerText = t.badge;
+    document.getElementById('hero-title').innerText = t.title; document.getElementById('hero-subtitle').innerText = t.subtitle;
+    document.getElementById('tab-services').innerText = t.tabServices; document.getElementById('tab-booking').innerText = t.tabBooking;
+    document.getElementById('tab-gallery').innerText = t.tabGallery; document.getElementById('tab-reviews').innerText = t.tabReviews;
+    document.getElementById('cat-all').innerText = t.catAll; document.getElementById('cat-kids').innerText = t.catKids; document.getElementById('cat-women').innerText = t.catWomen;
+    document.getElementById('bk-title').innerText = t.bkTitle; document.getElementById('bk-submit').innerText = t.bkSubmit;
+    document.getElementById('rev-form-title').innerText = t.revForm; document.getElementById('rev-send').innerText = t.revSend;
+    document.getElementById('footer-address').innerText = t.address; document.getElementById('footer-hours').innerText = t.hours;
+    renderServices(); renderSelect();
+}
+function setCategory(c) { cat = c; ['all','kids','women'].forEach(x => document.getElementById('cat-' + x).className = x === c ? 'cat-btn active' : 'cat-btn'); renderServices(); }
+function renderServices() {
+    const list = document.getElementById('services-list'); list.innerHTML = ''; const t = CONFIG.texts[lang];
+    services.forEach((item, idx) => {
+        if (cat !== 'all' && item.category !== cat) return;
+        const title = item.title[lang], desc = item.desc[lang];
+        const tag = item.category === 'kids' ? `<span class="card-tag tag-kids">${t.tagKids}</span>` : `<span class="card-tag tag-women">${t.tagWomen}</span>`;
+        const adm = `<button class="mini-btn btn-edit admin-only" onclick="openServiceModal(${idx})">✏️</button><button class="mini-btn btn-del admin-only" onclick="delService(${idx})">🗑</button>`;
+        list.innerHTML += `<div class="card"><div class="card-top"><div>${tag}<div class="card-title">${title}</div></div><div class="price">${item.price}</div></div><div class="card-desc">${desc}</div><div class="card-foot"><span class="dur">⏱ ${item.duration}</span><div style="display:flex;gap:5px">${adm}<button class="book-btn" onclick="goBook('${title} (${item.price})')">${t.btnSelect}</button></div></div></div>`;
+    });
+}
+function openServiceModal(idx) {
+    document.getElementById('srv-idx').value = idx;
+    if (idx >= 0) {
+        const s = services[idx];
+        document.getElementById('srv-cat').value = s.category; document.getElementById('srv-ru').value = s.title.ru; document.getElementById('srv-kz').value = s.title.kz;
+        document.getElementById('srv-desc-ru').value = s.desc.ru; document.getElementById('srv-desc-kz').value = s.desc.kz; document.getElementById('srv-dur').value = s.duration; document.getElementById('srv-price').value = s.price;
+    } else { ['srv-ru','srv-kz','srv-desc-ru','srv-desc-kz','srv-dur','srv-price'].forEach(id => document.getElementById(id).value = ''); }
+    openModal('srv-modal');
+}
+function saveService() {
+    const idx = parseInt(document.getElementById('srv-idx').value);
+    const obj = { category: document.getElementById('srv-cat').value, title: { ru: document.getElementById('srv-ru').value, kz: document.getElementById('srv-kz').value }, desc: { ru: document.getElementById('srv-desc-ru').value, kz: document.getElementById('srv-desc-kz').value }, duration: document.getElementById('srv-dur').value || '40 мин', price: document.getElementById('srv-price').value || '5 000 ₸' };
+    if (idx >= 0) services[idx] = obj; else services.push(obj);
+    localStorage.setItem('shifa_services', JSON.stringify(services)); closeModal('srv-modal'); renderServices(); renderSelect();
+}
+function delService(idx) { if (confirm('Удалить эту услугу?')) { services.splice(idx, 1); localStorage.setItem('shifa_services', JSON.stringify(services)); renderServices(); renderSelect(); } }
+function renderSelect() { document.getElementById('bk-service').innerHTML = services.map(s => `<option value="${s.title[lang]} (${s.price})">${s.title[lang]} — ${s.price}</option>`).join(''); }
+function goBook(srv) { document.getElementById('bk-service').value = srv; switchTab('booking'); }
+function initCalendar() {
+    const dg = document.getElementById('days-grid'); dg.innerHTML = ''; const daysRu = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+    for (let i = 0; i < 8; i++) { const d = new Date(); d.setDate(d.getDate() + i); dg.innerHTML += `<div class="day-btn ${i===selDay?'active':''}" onclick="pickDay(${i})">${d.getDate()}.${String(d.getMonth()+1).padStart(2,'0')}<small>${daysRu[d.getDay()]}</small></div>`; }
+    renderTimes();
+}
+function pickDay(i) { selDay = i; selTime = ''; initCalendar(); }
+function renderTimes() {
+    const tg = document.getElementById('times-grid'); tg.innerHTML = '';
+    ['10:00','11:00','12:00','14:00','15:00','16:30','18:00'].forEach(tm => { const isBusy = busySlots.includes(`${selDay}_${tm}`); tg.innerHTML += `<button class="time-btn ${isBusy?'busy':''} ${selTime===tm?'active':''}" ${isBusy?'disabled':''} onclick="pickTime('${tm}')">${tm}</button>`; });
+}
+function pickTime(tm) { selTime = tm; renderTimes(); }
+function resetBusySlots() { busySlots = []; localStorage.setItem('busy_slots', '[]'); renderTimes(); alert('Все часы снова открыты для записи!'); }
+function submitBooking() {
+    if (!selTime) { alert('Выберите свободное время!'); return; }
+    const srv = document.getElementById('bk-service').value, name = document.getElementById('bk-name').value || 'Клиент', phone = document.getElementById('bk-phone').value || 'Не указан';
+    const d = new Date(); d.setDate(d.getDate() + selDay); const dt = `${d.getDate()}.${String(d.getMonth()+1).padStart(2,'0')} ${selTime}`;
+    busySlots.push(`${selDay}_${selTime}`); localStorage.setItem('busy_slots', JSON.stringify(busySlots)); renderTimes();
+    leads.unshift({ name, phone, info: `Бронь: ${srv} (${dt})` }); localStorage.setItem('shifa_leads', JSON.stringify(leads));
+    const msg = `Здравствуйте! Предварительная бронь:\nИмя: ${name}\nТелефон: ${phone}\nУслуга: ${srv}\nДата и время: ${dt}`;
+    window.open(`https://wa.me{CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+function renderMedia() {
+    const mg = document.getElementById('media-grid'); mg.innerHTML = '';
+    galleryItems.forEach((m, idx) => {
+        if (mediaCat !== 'all' && m.cat !== mediaCat) return;
+        const delBtn = `<button class="mini-btn btn-del admin-only" onclick="delMedia(${idx})">🗑</button>`;
+        mg.innerHTML += `<div class="media-card">${m.type==='video'?`<video src="${m.src}" controls></video>`:`<img src="${m.src}">`}<div class="media-cap"><span>${m.title}</span>${delBtn}</div></div>`;
+    });
+}
+function delMedia(idx) { galleryItems.splice(idx, 1); localStorage.setItem('shifa_gallery', JSON.stringify(galleryItems)); renderMedia(); }
+function filterMedia(c) { mediaCat = c; ['all','kids','women'].forEach(x => document.getElementById('m-' + x).className = x === c ? 'cat-btn active' : 'cat-btn'); renderMedia(); }
+function handleMediaUpload(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const c = confirm('ОК — Детский массаж, Отмена — Женский массаж') ? 'kids' : 'women';
+    const reader = new FileReader();
+    reader.onload = function(ev) { galleryItems.unshift({ type: file.type.startsWith('video') ? 'video' : 'img', cat: c, title: file.name.slice(0, 18), src: ev.target.result }); localStorage.setItem('shifa_gallery', JSON.stringify(galleryItems)); renderMedia(); };
+    reader.readAsDataURL(file);
+}
+function setRate(r) { selectedRate = r; document.querySelectorAll('#stars-pick .star').forEach((s, i) => s.className = i < r ? 'star on' : 'star'); }
+function renderReviews() {
